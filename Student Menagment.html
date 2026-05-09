@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Student System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/x-icon" href="./LOGO.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+</head>
+
+<style>
+  body {
+    font-family: "Khmer OS Siemreap";
+
+  }
+</style>
+
+<body class="bg-[#f3f4f6] dark:bg-gray-900 text-black dark:text-white min-h-screen">
+
+  <form id="form">
+    <section id="admin-login" class="flex justify-center items-center mt-30  outline-green-500  ">
+
+      <div class="p-40">
+        <div
+          class="flex justify-center items-center mx-auto   dark:border-whit/20 bg-white/20 backdrop-blur-2xl  shadow-[0_35px_35px_rgba(34,211,238,0.3)]  dark:bg-white/10 dark:backdrop-blur-3xl dark:border-2 border-white/20  w-96 p-20 mt-30 rounded-xl dark:shadow-[0px_-8px_20px_0px_rgba(156,163,175,0.25)] grid grid-2 gab-2 ">
+          <div>
+
+            <div
+              class="w-28 h-28 rounded-full bg-white/20 backdrop-blur-xl shadow-2xl border border-white/20 shadow-black/30 flex justify-center items-center overflow-hidden mb-4 mx-auto">
+              <img src="./LOGO.png" class="w-full h-full object-cover rounded-full ">
+
+            </div>
+            <label class="text-black font-semibold dark:text-white font-sans">Username</label>
+            <input id="username"
+              class="min-w-[350px] mt-3 font-sans text-lg  dark:outline-white/10 outline-black  rounded-md  p-2 bg-white/20 backdrop-blur-7xl shadow-3xl focus:ring  outline-none  mb-5 text-center   "
+              placeholder="Enter your username" type="text">
+            <label class="text-black font-semibold dark:text-white  font-sans">Password</label>
+            <input id="password"
+              class="min-w-[350px] mt-3 font-sans text-lg dark:outline-white/10 outline-black text-center  rounded-md shadow-2xl  p-2 bg-white/20 backdrop-blur-7xl shadow-3xl focus:ring  outline-none "
+              placeholder="Enter your password " type="password">
+            <div class="flex justify-center items-center mt-8">
+              <button
+                class="min-w-[350px ] py-2 px-20 bg-gradient-to-r from-cyan-500 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-cyan-300 dark:focus:ring-cyan-800 text-white font-bold text-md rounded-full hover:scale-105 duration-500 shadow-2xl ">Login</button>
+            </div>
+            <div class="text-center ">
+              <p id="result" class="mt-4 text-red-700 text-sm">
+
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </form>
+
+  <div id="Content" class="hidde ">
+
+    <!-- NAVBAR -->
+    <div class="flex justify-between items-center px-8 py-4 bg-white dark:bg-gray-800 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-[50px] h-[50px] rounded-full bg-white/20 backdrop-blur-xl shadow-2xl border border-white/20 shadow-black/30 flex justify-center items-center overflow-hidden mb-4 mx-auto">
+          <img src="./LOGO.png" class="w-full h-full object-cover rounded-full ">
+        </div>
+
+        <div>
+          <h1 class="font-bold text-xl font-sans ">Student System</h1>
+          <p class="text-sm text-gray-400 font">Manage Student Information</p>
+        </div>
+      </div>
+      <div>
+        <ul class="flex space-x-5">
+          <li id="register"
+            class="  p-5 text-#000 mt-5 backdrop-blur-xl  border-white/20  rounded-md outline-none  hover:scale-105 duration-[0.3s] hover:shadow-sm hover:text-white  hover:bg-sky-900"
+            onclick="showPage('Register')"><i class="fa-solid fa-users"></i> ការចុះឈ្មោះសិស្ស</li>
+          <li id="book"
+            class="   p-5  text-#000 mt-5 backdrop-blur-xl  border-white/20  rounded-md outline-none  hover:scale-105 duration-[0.3s] hover:shadow-sm hover:text-white  hover:bg-sky-900"
+            onclick="showPage('Books')"> <i class="fa-solid fa-graduation-cap"></i> ការបង់ថ្លៃសិក្សា</li>
+          <li id="payments"
+            class="   p-5 text-#000 mt-5 backdrop-blur-xl  border-white/20  rounded-md outline-none  hover:scale-105 duration-[0.3s] hover:shadow-sm hover:text-white  hover:bg-sky-900"
+            onclick="showPage('Payment')"> <i class="fa-solid fa-book"></i> ការបង់ថ្លៃសៀវភៅ</li>
+          <li id="report"
+            class="   p-5  text-#000 mt-5 backdrop-blur-xl  border-white/20  rounded-md outline-none  hover:scale-105 duration-[0.3s] hover:shadow-sm hover:text-white  hover:bg-sky-900"
+            onclick="showPage('Report')"> <i class="fa-solid fa-arrow-trend-up"></i> សរុបទិន្នន័យ</li>
+          <button id="theme-toggle"
+            class=" rounded-lg h-[50px] w-[50px] mt-5    bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:text-white">
+            <i class="fa-solid fa-sun text-gray-500 dark:text-white"></i>
+          </button>
+        </ul>
+      </div>
+      <div class="flex items-center gap-4 relative">
+        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-black dark:text-white">
+          <i class="fa-solid fa-magnifying-glass" style="color: #000);"></i>
+        </span>
+        <input type="text" placeholder="Search students..."
+          class="px-4 py-2 border rounded-lg outline-none focus:ring-2 focus:ring-indigo-400 dark:bg-transparent dark:bg-black">
+
+      </div>
+    </div>
+
+
+    <!-- Student Regiser-->
+    <section id="Register" class="page">
+      <div class="grid grid-cols-3 gap-6 px-8 pb-8 mt-5">
+
+        <!-- FORM -->
+        <div class="dark:bg-white/10 backdrop-blur-2xl p-6 rounded-xl shadow-2xl outline-green-600/20 ">
+
+
+          <div class="flex items-center gap-3   px-3 py-2 ">
+            <div class="flex items-center relative">
+              <i
+                class="fa-solid fa-user-check text-2xl text-[#fff]  font-bold dark:text-white dark:bg-black  flex justify-center items-center w-[80px] h-[80px]  bg-green-500 rounded-full     ​mt-10 mb-8  relative  "></i>
+              <p class="top-0 bottom-0 mx-[95px]  absolute text-2xl font-bold  min-w-full  items-center  mt-4    ">
+                ការចុះឈ្មោះរបស់សិស្ស</p>
+              <p class="p-4 font-sans font-bold text-sm mt-3  ">Fill in the student's Register below</p>
+
+            </div>
+          </div>
+
+          <form id="student-form">
+            <input type="hidden" id="edit_student_id" name="id">
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-regular fa-user dark:text-white dark:bg-black mx-2  flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold    ">Stdent's Name</p>
+
+                <div class="flex items-center ">
+                  <input id="student-name" placeholder="Student's Name"
+                    class="border  dark:text-white  dark:bg-black    backdrop-blur-xl border-white/30 outline-white-20  shadow-2xl  hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold ">
+                </div>
+
+              </div>
+            </div>
+
+
+            <!-- Gender -->
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-dna  dark:text-white mx-2 dark:bg-black  flex justify-center items-center  px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Gedner </p>
+
+                <div class="flex items-center">
+
+                  <select id="student-gender"
+                    class="border dark:text-white dark:bg-black  backdrop-blur-xl border-white/30 outline-white-20  shadow-2xl px-[150px] hover:outline-blue-500  p-5 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold  ">
+                    <option class="bg-pink-400" value="">Select Gender</option>
+                    <option value="Male" class="bg-gray-800 text-blace">Male</option>
+                    <option value="Female" class="bg-gray-800 text-white">Female</option>
+                  </select>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Date -->
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-regular fa-calendar dark:text-white mx-2 dark:bg-black flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Date</p>
+                   <div class="flex items-center">
+                     
+                  <input id="student-dob" placeholder="Date"
+                    class="border  dark:text-white dark:bg-black px-[119px]  bg-white/30  backdrop-blur-xl border-white/30 shadow-2xl  p-4 pl-10 min-w-full   rounded-2xl outline-none  shadow-black/30  mb-4 mx-5 mt-8 px-[100px ]   focus:ring-blue-400 border-none text-black text-xl font-bold "
+                    type="date">
+                   </div>
+              </div>
+            </div>
+
+            <!-- Phone  -->
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-phone dark:text-white mx-2 dark:bg-black flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Phone</p>
+                                  <div class="flex items-center">
+                                    <input id="student-contact" placeholder="Phone Number"
+                                      class="border  dark:text-white dark:bg-black backdrop-blur-xl border-white/30 outline-white-20  shadow-2xl  hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold">
+                                  </div>
+                                  
+
+              </div>
+            </div>
+
+
+            <!-- Loaction -->
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-location mx-2 dark:text-white dark:bg-black flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Address </p>
+                
+                     <div class="flex items-center">
+                       <select id="student-address"
+                         class="border  dark:text-white dark:bg-black backdrop-blur-xl border-white/30 outline-white-20  shadow-2xl px-[110px] hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold ">
+                         <option class="Adreess">Select Address</option>
+                         <option value="Banteay Meanchey" class="bg-gray-800 text-white">Banteay Meanchey</option>
+                         <option value="Siem Reab" class="bg-gray-800 text-white">Siem Reab</option>
+                         <option value="Battam bang" class="bg-gray-800 text-white">Battam bang</option>
+                         <option value="Kampong Chhnang" class="bg-gray-800 text-white">Kampong Chhnang</option>
+                         <option value="Kampong Cham" class="bg-gray-800 text-white">Kampong Cham</option>
+                         <option value="Kampong Speu" class="bg-gray-800 text-white">Kampong Speu</option>
+                         <option value="Kampong Thom" class="bg-gray-800 text-white">Kampong Thom</option>
+                         <option value="Kampot" class="bg-gray-800 text-white">Kampot</option>
+                         <option value="Kandal" class="bg-gray-800 text-white">Kandal</option>
+                         <option value="Kep" class="bg-gray-800 text-white">Kep</option>
+                         <option value="Koh Kong" class="bg-gray-800 text-white">Koh Kong</option>
+                         <option value="Kratie" class="bg-gray-800 text-white">Kratie</option>
+                         <option value="Phnom  PenhMondulkiri" class="bg-gray-800 text-white">Mondulkiri</option>
+                         <option value="Oddar Meanchey" class="bg-gray-800 text-white">Oddar Meanchey</option>
+                         <option value="Preah Sihanouk" class="bg-gray-800 text-white">Preah Sihanouk</option>
+                         <option value="Preah Vihear" class="bg-gray-800 text-white">Preah Vihear</option>
+                         <option value="Pursat" class="bg-gray-800 text-white">Pursat</option>
+                         <option value="Ratanakiri" class="bg-gray-800 text-white">Ratanakiri</option>
+                         <option value="Stung Treng" class="bg-gray-800 text-white">Stung Treng</option>
+                         <option value="Svay Rieng" class="bg-gray-800 text-white">Svay Rieng</option>
+                         <option value="Takeo" class="bg-gray-800 text-white">Takeo</option>
+                         <option value="Tboung Khmum" class="bg-gray-800 text-white">Tboung Khmum</option>
+                       </select>
+                     </div>
+                     
+
+              </div>
+            </div>
+
+
+            <!-- Class -->
+            <div
+              class="flex items-center gap-4 bg-white/10 shadow-2xl border-1 hover:scale-105 duration-700 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-building-columns mx-2 dark:text-white dark:bg-black flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Class</p>
+                
+                    <div class="flex items-center">
+                      
+                                      <select id="StudentClass"
+                                        class="border dark:text-white dark:bg-black  backdrop-blur-xl  border-white/30 outline-white-20  shadow-2xl px-[180px]  hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold ">
+                                        <option class="Class">Select Class</option>
+                                        <option value="Class A" class="bg-gray-800 text-white">Class A</option>
+                                        <option value="Class B" class="bg-gray-800 text-white">Class B</option>
+                                        <option value="Class C" class="bg-gray-800 text-white">Class C</option>
+                                      </select>
+                    </div>
+                    
+              </div>
+            </div>
+
+            <!-- Grad-->
+            <div
+              class="flex items-center gap-4 bg-white/10 shadow-2xl border-1 hover:scale-105 duration-700 transition-all border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-graduation-cap flex mx-2 dark:text-white dark:bg-black justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Grad</p>
+                
+                      <div class="flex items-center">
+                        
+                  <select id="studentGrade"
+                    class="border  dark:text-white dark:bg-black backdrop-blur-xl  border-white/30 outline-white-20  shadow-2xl px-[180px] hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold">
+                    <div class="bg-green-500">
+                      <option class="">Select Grad</option>
+                      <option value="Grad1" class="bg-gray-800 text-white">Grad 1</option>
+                      <option value="Grad2" class="bg-gray-800 text-white">Grad 2</option>
+                      <option value="Grad3" class="bg-gray-800 text-white">Grad 3</option>
+                      <option value="Grad4" class="bg-gray-800 text-white">Grad 4</option>
+                      <option value="Grad5" class="bg-gray-800 text-white">Grad 5</option>
+                      <option value="Grad6" class="bg-gray-800 text-white">Grad 6</option>
+                      <option value="Grad7" class="bg-gray-800 text-white">Grad 7</option>
+                      <option value="Grad8" class="bg-gray-800 text-white">Grad 8</option>
+                      <option value="Grad9" class="bg-gray-800 text-white">Grad 9</option>
+                      <option value="Grad10" class="bg-gray-800 text-white">Grad 10</option>
+                      <option value="Grad11" class="bg-gray-800 text-white">Grad 11</option>
+                      <option value="Grad12" class="bg-gray-800 text-white">Grad 12</option>
+                    </div>
+                  </select>
+                      </div>
+              </div>
+            </div>
+
+
+            <!-- Table  -->
+            <div class="flex gap-3 mt-4">
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="col-span-2 dark:bg-white/10 backdrop-blur-2xl p-6 rounded-xl shadow-2xl​ ">
+          <div class="flex justify-between mb-4">
+            <!-- Table -->
+            <div class="items-center">
+              <h1 class=" text-xl font-bold ">
+                <span​ class="text-xl font-bold">ការចុះឈ្មោះរបស់សិស្ស</span​>
+              </h1>
+              <p class="text-gray-500 text-sm font-sans font-bold"> <span id="">List all Register</span> </p>
+            </div>
+
+            <button type="submit"
+              class=" bg-green-500 hover:bg-blue-600 font-sans hover:text-white px-4 py-2 rounded-lg hover:scale-105 duration-300">
+              + Add Student
+            </button>
+          </div>
+          </form>
+
+          <table id="student-table" class="w-full text-center dark:text-white rounded-xl shadow-2xl">
+            <thead class="">
+              <tr class="dark:text-white dark:bg-black">
+                <th class="py-2 px-4 border">ID</th>
+                <th class="py-2 px-4 border">Name</th>
+                <th class="py-2 px-4 border">Gender</th>
+                <th class="py-2 px-4 border">DOB</th>
+                <th class="py-2 px-4 border">Phone</th>
+                <th class="py-2 px-4 border">Address</th>
+                <th class="py-2 px-4 border">Class</th>
+                <th class="py-2 px-4 border">Grade</th>
+                <th class=" border py-2 px-4">Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <!--ការបង់ថ្លៃសិក្ា -->
+
+
+    <section id="Books" class="page hidden p-8">
+      <div class="grid grid-cols-3 gap-6 px-8 pb-8 mt-5">
+
+        <!-- FORM -->
+        <div class="  dark:bg-white/10 dark:backdrop-blur-2xl p-6 rounded-xl shadow-2xl ">
+
+
+          <div class="flex items-center gap-3   px-3 py-2 ">
+            <div class="flex items-center relative">
+              <i
+                class="fa-solid fa-graduation-cap text-2xl text-white font-bold dark:text-white dark:bg-black  flex justify-center items-center w-[80px] h-[80px]  bg-orange-400  rounded-full    ​mt-10 mb-8  relative  "></i>
+              <p class="top-0 bottom-0 mx-[95px]  absolute text-2xl font-bold  min-w-full  items-center  mt-4    ">
+                ការបង់ថ្លៃសិក្សារបស់សិស្ស</p>
+              <p class="p-4 font-sans font-bold text-sm mt-3 ">Fill in the student's Student's Payment below</p>
+
+            </div>
+          </div>
+
+          <form id="Study-form">
+            <input type="hidden" id="edit_student_id" name="id">
+
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-regular fa-user  dark:text-white mx-2 dark:bg-black flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold    ">Stdent's ID</p>
+                <div class="flex items-center">
+                  <input id="student-id" placeholder="Student's ID"
+                    class="border dark:text-white  dark:bg-black   backdrop-blur-xl border-white/30 outline-white-20  shadow-2xl   hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold">
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-regular fa-user mx-2 dark:text-white  dark:bg-black flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold    ">Stdent's Name</p>
+                <div class="flex items-center">
+                  <input id="student-Name" placeholder="Student's Name"
+                    class="border dark:text-white  dark:bg-black  px-[28px] backdrop-blur-xl border-white/30 outline-white-20  shadow-2xl   hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold">
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Grad-->
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-graduation-cap flex mx-2 dark:text-white dark:bg-black justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Grad</p>
+
+                <div class="flex items-center">
+                  <select id="student-Grade"
+                    class="border  dark:text-white dark:bg-black backdrop-blur-xl  border-white/30 outline-white-20  shadow-2xl px-[165px] hover:outline-blue-500  p-5 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold">
+                    <div class="bg-green-500">
+                      <option class="">Select Grad</option>
+                      <option value="Grad1" class="bg-gray-800 text-white">Grad 1</option>
+                      <option value="Grad2" class="bg-gray-800 text-white">Grad 2</option>
+                      <option value="Grad3" class="bg-gray-800 text-white">Grad 3</option>
+                      <option value="Grad4" class="bg-gray-800 text-white">Grad 4</option>
+                      <option value="Grad5" class="bg-gray-800 text-white">Grad 5</option>
+                      <option value="Grad6" class="bg-gray-800 text-white">Grad 6</option>
+                      <option value="Grad7" class="bg-gray-800 text-white">Grad 7</option>
+                      <option value="Grad8" class="bg-gray-800 text-white">Grad 8</option>
+                      <option value="Grad9" class="bg-gray-800 text-white">Grad 9</option>
+                      <option value="Grad10" class="bg-gray-800 text-white">Grad 10</option>
+                      <option value="Grad11" class="bg-gray-800 text-white">Grad 11</option>
+                      <option value="Grad12" class="bg-gray-800 text-white">Grad 12</option>
+                    </div>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+
+
+
+            <!-- Class -->
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-building-columns dark:text-white  mx-2 dark:bg-black flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <div class="flex items-center min-w-full">
+                  <p class="top-0 bottom-0 flex   absolute text-lg font-sans font-bold  ">Class</p>
+
+                  <div class="flex items-center">
+                    <select id="Clas"
+                      class="border  dark:text-white dark:bg-black backdrop-blur-xl  border-white/30 outline-white-20  shadow-2xl  hover:outline-blue-500  p-5 pl-10 min-w-full px-[165px] rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold  ">
+                      <option class="Class">Select Class</option>
+                      <option value="Class A" class="bg-gray-800 text-white">Class A</option>
+                      <option value="Class B" class="bg-gray-800 text-white">Class B</option>
+                      <option value="Class C" class="bg-gray-800 text-white">Class C</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Payfor-->
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-brands fa-amazon-pay dark:text-white mx-2 dark:bg-black flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Payment</p>
+                <div class="flex items-center">
+                  <select id="Pay-year"
+                    class="border backdrop-blur-xl  dark:text-white  dark:bg-black  border-white/30 outline-white-20  shadow-2xl px-[185px]  hover:outline-blue-500  p-5 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold ">
+                    <option class="">Pay For</option>
+                    <option value="Semester" class="bg-gray-800 text-white">Semester</option>
+                    <option value="Year" class="bg-gray-800 text-white">Year</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Price -->
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-money-bill-1-wave dark:text-white  dark:bg-black  mx-2 flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold    ">Price</p>
+
+                <div class="">
+                  <input id="Price" placeholder="Price"
+                    class="border dark:text-white  dark:bg-black  px-[18px]    backdrop-blur-xl border-white/30 outline-white-20  shadow-2xl  hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold ">
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Date -->
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-regular fa-calendar  dark:text-white  dark:bg-black flex justify-center mx-2 items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Date</p>
+
+                <div class="flex items-center">
+                  <input id="student-Date" placeholder="Date"
+                    class="border  dark:text-white  dark:bg-black  px-[119px]  bg-white/30  backdrop-blur-xl border-white/30 shadow-2xl  p-4 pl-10 min-w-full   rounded-2xl outline-none  shadow-black/30  mb-4 mx-5 mt-8 px-[100px ]   focus:ring-blue-400 border-none text-black text-xl font-bold "
+                    type="date">
+                </div>
+              </div>
+            </div>
+
+            <!-- Status -->
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-chart-bar dark:text-white  mx-2 dark:bg-black flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Status</p>
+
+                <div class="flex items-center">
+                  <select id="student-Status"
+                    class="border backdrop-blur-xl dark:text-white  dark:bg-black   border-white/30 outline-white-20  shadow-2xl px-[150px]  hover:outline-blue-500  p-5 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold ">
+                    <option class="">Selece Bank</option>
+                    <option value="ABA" class="bg-gray-800 text-white">ABA</option>
+                    <option value="ACILIDA" class="bg-gray-800 text-white">ACILIDA</option>
+                    <option value="Cash" class="bg-gray-800 text-white">Cash</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Table  -->
+            <div class="flex gap-3 mt-4">
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div
+          class="col-span-2  dark:bg-white/10 dark:backdrop-blur-2xl transition duration-300 rounded-xl shadow-2xl p-6">
+          <div class="flex justify-between mb-4 ">
+
+            <div class="items-center">
+              <h1 class=" text-xl font-bold "> ការបង់ថ្លៃការសិក្សា
+              </h1>
+              <p class="text-gray-500 text-sm font-san font-bold">List all Payments</p>
+            </div>
+            <button type="submit"
+              class="bg-green-500 hover:bg-blue-600 font-sans hover:text-white px-4 py-2 rounded-lg hover:scale-105 duration-300">
+              + បង់ប្រាក់ទីនេះ
+            </button>
+
+          </div>
+          </form>
+
+          <table id="study-Payment" class=" w-full text-center  dark:text-white rounded-xl shadow-2xl  ">
+            <thead class="">
+              <tr class="dark:text-white dark:bg-black dark:shadow-2xl">
+                <th class="border px-2 py-1">Nº</th>
+                <th class="border px-2 py-1">Student ID</th>
+                <th class="border px-2 py-1">Name</th>
+                <th class="border px-2 py-1">Grade</th>
+                <th class="border px-2 py-1">Class</th>
+                <th class="border px-2 py-1">Payment/Per</th>
+                <th class="border px-2 py-1">Price</th>
+                <th class="border px-2 py-1">Date</th>
+                <th class="border px-2 py-1">Status</th>
+                <th class="border px-2 py-1">Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+    <!-- Student Payment for Books -->
+
+    <section id="Payment" class="page hidden ">
+      <div class="grid grid-cols-3 gap-6 px-8 pb-8 mt-5">
+        <!-- FORM -->
+        <div class="   dark:bg-white/10 dark:backdrop-blur-2xl p-6 rounded-xl shadow-2xl  ">
+
+          <div class="flex items-center gap-3   px-3 py-2 ">
+            <div class="flex items-center relative">
+              <i
+                class="fa-solid fa-book text-2xl text-white font-bold dark:text-white dark:bg-black  flex justify-center items-center w-[80px] h-[80px]  bg-blue-700  rounded-full    ​mt-10 mb-8  relative  "></i>
+              <p class="top-0 bottom-0 mx-[95px]  absolute text-2xl font-bold  min-w-full  items-center  mt-4    ">
+                ការបង់ថ្លៃសៀវភៅ</p>
+              <p class="p-4 font-sans font-bold text-sm mt-3  ">Fill in the student's payment for below</p>
+
+            </div>
+          </div>
+
+          <form id="Payment-form">
+            <input type="hidden" id="edit_student_id" name="id">
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-regular fa-user dark:text-white mx-2 dark:bg-black  flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold    ">Stdent's ID</p>
+                <input id="student-ID" placeholder="Student's ID"
+                  class="border backdrop-blur-xl dark:text-white  dark:bg-black  border-white/30 outline-white-20  shadow-2xl   hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold ">
+              </div>
+            </div>
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-regular fa-user dark:text-white  mx-2 dark:beg-black  flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold    ">Stdent's Name</p>
+                <input id="StudentName" placeholder="Student's Name"
+                  class="border backdrop-blur-xl dark:text-white  dark:bg-black  border-white/30 outline-white-20  shadow-2xl   hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold ">
+              </div>
+            </div>
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-book dark:text-white  mx-2 dark:bg-black flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Books</p>
+                <select id="student-book"
+                  class="border  backdrop-blur-xl dark:text-white  dark:bg-black  border-white/30 outline-white-20  shadow-2xl px-[150px] hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold ">
+                  <option class=""></option>
+                  <option value="Grad1" class="bg-gray-800 text-white">Book Grad1</option>
+                  <option value="Grad2" class="bg-gray-800 text-white">Book Grad2</option>
+                  <option value="Grad3" class="bg-gray-800 text-white">Book Grad3</option>
+                  <option value="Grad4" class="bg-gray-800 text-white">Book Grad4</option>
+                  <option value="Grad5" class="bg-gray-800 text-white">Book Grad5</option>
+                  <option value="Grad6" class="bg-gray-800 text-white">Book Grad6</option>
+                  <option value="Grad7" class="bg-gray-800 text-white">Book Grad7</option>
+                  <option value="Grad8" class="bg-gray-800 text-white">Book Grad8</option>
+                  <option value="Grad9" class="bg-gray-800 text-white">Book Grad9</option>
+                  <option value="Grad10" class="bg-gray-800 text-white">Book Grad10</option>
+                  <option value="Grad11" class="bg-gray-800 text-white">Book Grad11</option>
+                  <option value="Grad12" class="bg-gray-800 text-white">Book Grad12</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Price -->
+
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-money-bill-1-wave dark:text-white  mx-2 dark:bg-black  flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold    ">Price</p>
+                <input id="student-price" placeholder="Price"
+                  class="border  dark:text-white  dark:bg-black    backdrop-blur-xl border-white/30 outline-white-20  shadow-2xl  hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold ">
+              </div>
+            </div>
+
+            <!-- Date -->
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-regular fa-calendar dark:text-white mx-2  dark:bg-black  flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Date</p>
+                <input id="dob" placeholder="Date"
+                  class="border dark:text-white  dark:bg-black  px-[119px]  bg-white/30  backdrop-blur-xl border-white/30 shadow-2xl  p-4 pl-10 min-w-full   rounded-2xl outline-none  shadow-black/30  mb-4 mx-5 mt-8 px-[100px ]   focus:ring-blue-400 border-none text-black text-xl font-bold "
+                  type="date">
+              </div>
+            </div>
+
+            <!-- Status -->
+
+
+            <div
+              class="flex items-center gap-4 bg-white/10 hover:scale-105 duration-700 shadow-2xl border-1 border-white/5 rounded-2xl  dark:bg-black/40 dark:rounded-2xl border dark:border-white/20 mb-2 dark:shadow-2xl">
+              <div class="flex items-center relative">
+                <i
+                  class="fa-solid fa-chart-bar mx-2 dark:text-white  dark:bg-black flex justify-center items-center px-8 py-4 bg-[#2563EB]/20 rounded-md  text-indigo-600 ​mt-10 mb-8  relative  "></i>
+                <p class="top-0 bottom-0 flex mx-[90px]  absolute text-lg font-sans font-bold  ">Status</p>
+
+                <select id="student-status"
+                  class="border backdrop-blur-xl dark:text-white  dark:bg-black  border-white/30 outline-white-20  shadow-2xl px-[150px]  hover:outline-blue-500  p-4 pl-10 min-w-full  rounded-2xl outline-none  shadow-black/30 mt-8 mx-5  mb-4  focus:ring-blue-400 border-none text-xl font-bold ">
+                  <option class="">Selece Bank</option>
+                  <option value="ABA" class="bg-gray-800 text-white">ABA</option>
+                  <option value="ACILIDA" class="bg-gray-800 text-white">ACILIDA</option>
+                  <option value="Cash" class="bg-gray-800 text-white">Cash</option>
+                </select>
+              </div>
+            </div>
+
+
+            <!-- Table  -->
+            <div class="flex gap-3 mt-4">
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="col-span-2 dark:bg-white/10 dark:backdrop-blur-2xl p-6 rounded-xl shadow-2xl">
+          <div class="flex justify-between mb-4">
+            <div class="items-center">
+              <h1 class=" text-xl font-bold ">
+                <span​ class="text-xl font-bold">ការបង់ថ្លៃសៀវភៅ</span​>
+              </h1>
+              <p class="text-gray-500 text-sm font-sans font-bold"> <span id="">List all Payment Books</span> </p>
+            </div>
+
+            <button type="submit"
+              class="bg-green-500 hover:bg-blue-600 font-sans hover:text-white px-4 py-2 rounded-lg hover:scale-105 duration-300">
+              + ចុចដើម្បីទិញ
+            </button>
+          </div>
+          </form>
+
+          <table class="min-w-full dark:text-white rounded-xl shadow-2xl " id="student-Payment">
+            <thead>
+              <tr class="dark:text-white dark:bg-black">
+                <th class="py-2 px-4 border">N<sup>0</sup></th>
+                <th class="py-2 px-4 border">Student ID</th>
+                <th class="py-2 px-4 border">Student Name</th>
+                <th class="py-2 px-4 border">Price</th>
+                <th class="py-2 px-4 border">Date</th>
+                <th class="py-2 px-4 border">Book</th>
+                <th class="py-2 px-4 border">Status</th>
+                <th class=" border py-2 px-4">Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- សរុបទិន្នន័យ -->
+
+    <section id="Report" class="page hidden flex justify-center items-center bg- ">
+
+      <div class="grid grid-cols-1 gab-2 space-x-3">
+
+        <div id="summaryRegister" class="grid-cols-3 gap-3 bg-gradient-to-br from-indigo-500/40 via-purple-500/30 to-cyan-400/30 
+            backdrop-blur-xl border border-white/20 
+            px-10 py-16 text-center 
+            shadow-[0_0_40px_rgba(99,102,241,0.4)]
+            hover:scale-105 hover:shadow-[0_0_40px_rgba(168,85,247,0.7)]
+            transition duration-500 min-w-screen  rounded-2xl  mt-8 ">
+          <h1 class=" text-4xl text-black font-bold text-center mb-4 dark:text-white"> Total : Student Register</h1>
+          <div class="flex justify-center items-center space-x-3">
+            <div id="summaryRegister"
+              class=" mx-auto text-white bg-white/20 border border-white/20 backdrop-blur-md  rounded-2xl p-6 text-xl font-bold text-center px-10 py-20 hover:scale-105 duration-700 ">
+              <div class="mb-4">
+                <i class="fa-regular fa-user text-5xl"></i>
+              </div>
+              <span class="text-black dark:text-white ">ការ Register:</span> <span
+                class="  dark:text-white  text-black font-bold" id="Students">0</span> <span
+                class="text-black dark:text-white">​នាក់</span>
+            </div>
+          </div>
+        </div>
+
+
+        <div
+          class="grid-col-3 gap-3 border p-20  bg-gradient-to-br from-indigo-500/40 via-purple-500/30 to-#38BDF8 hover:scale-105 hover:shadow-[0_35px_35px_rgba(34,211,238,0.4)]
+              transition duration-500  border-none backdrop-blur-2xl shadow-[0_35px_35px_rgba(168,85,247,0.4)] min-w-screen  rounded-2xl  mt-8 ">
+          <h1 class=" text-4xl text-black font-bold text-center mb-4  dark:text-white">Our Report</h1>
+          <div class="flex justify-center items-center space-x-3">
+            <div id="updateSummary"
+              class=" mx-auto text-white  bg-[#2563EB]/20  active:bg-red-500  border border-gray-900 backdrop-blur-md rounded-2xl p-6 text-xl font-bold text-center px-10 py-20 hover:scale-105 duration-700 ">
+              <div class="mb-4">
+                <i class="fa-solid fa-money-bill-1-wave text-green-600 text-5xl"></i>
+              </div>
+              <span class="text-black dark:text-white"> ប្រាក់ចំណូលនៃការទិញសៀវភៅ​ :</span> <br> <span
+                class="text-xl font-bold" id="balance">0</span> $
+            </div>
+
+            <div
+              class=" mx-auto text-white  border border-green-600  backdrop-blur-md bg-[#1F2937]/20 rounded-2xl p-6 text-xl font-bold text-center px-10 py-20 hover:scale-105 duration-700">
+              <div class="mb-4">
+                <i class="fa-regular fa-user text-5xl"></i>
+              </div>
+              <span class="text-black dark:text-white"> ចំនួនការបង់ប្រាក់សរុបនៃសិស្ស:</span> ​<br> <span
+                class="text-xl  font-bold" id="Student">0 </span> ​នាក់
+            </div>
+
+            <div
+              class="  mx-auto text-white   border border-black backdrop-blur-md  bg-[#10B981]/20 rounded-2xl p-6 text-xl font-bold text-center px-10 py-20 hover:scale-105 duration-700 ">
+              <div class="mb-4">
+                <i class="fa-solid fa-book text-5xl text-blue-700"></i>
+              </div>
+              <span class="text-black dark:text-white"> សៀវភៅសរុបនៃការលក់​ :</span> <br> <span
+                class="text-xl text-white font-bold" id="books">0</span>​ ឈុត
+            </div>
+
+          </div>
+
+        </div>
+        <div
+          class="grid-col-3 gap-3 border p-20 bg-gradient-to-r from-gray-900 via-blue-900/40 to-cyan-900/40  border-none backdrop-blur-2xl shadow-2xl
+                   hover:scale-105 hover:shadow-[0_0_60px_rgba(22,163,74,0.7)] transition duration-500   min-w-screen  rounded-2xl  mt-8 ">
+          <h1 class=" text-4xl text-black font-bold text-center mb-4 dark:text-white ">ប្រាក់សរុបនៃការបង់ថ្លៃសិក្សា</h1>
+          <div class="flex justify-center items-center space-x-3 ">
+            <div id="updateSummaries"
+              class=" mx-auto text-white  border-2 border-green-600 backdrop-blur-md bg-black/20 rounded-2xl p-6 text-xl font-bold text-center px-10 py-20 hover:scale-105 duration-700 ">
+              <div class="mb-4">
+                <i class="fa-solid fa-money-bill-1-wave text-white text-5xl"></i>
+              </div>
+              <span class="text-black dark:text-white">ប្រាក់ចំណូលនៃការបង់ថ្លៃសិក្សា: </span> <br> <span
+                class="text-xl font-bold" id="balances">0 </span> $
+            </div>
+
+          </div>
+    </section>
+    </section>
+
+</body>
+<script src="./as.js"></script>
+
+</html>
